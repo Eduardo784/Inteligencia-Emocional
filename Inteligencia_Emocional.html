@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIZ: Qual Seu Nível de Inteligência Emocional?</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .instruction-box,
+        .pillar-box {
+            background-color: var(--light-color);
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        .question-group {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+        }
+
+        .question-group h3 {
+            margin-top: 0;
+            color: var(--dark-color);
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .option-label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #e9ecef;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        #result-section {
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            background-color: #f0f8ff;
+            border: 2px solid var(--primary-color);
+            display: none;
+            /* Esconde até o cálculo */
+        }
+
+        #score-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        #feedback-message {
+            font-size: 1.2em;
+            font-weight: 500;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .score-range {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .low-score {
+            background-color: var(--danger-color);
+        }
+
+        .moderate-score {
+            background-color: var(--warning-color);
+        }
+
+        .good-score {
+            background-color: var(--success-color);
+        }
+
+        .high-score {
+            background-color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>QUIZ: Qual Seu Nível de Inteligência Emocional? 🧠</h1>
+
+        <div class="instruction-box">
+            <h2>Instruções</h2>
+            <p>A precisão do resultado depende da sua **sinceridade**. Responda cada pergunta com base em como você
+                realmente é, e não em como gostaria de ser.</p>
+            <p>Pontuação: **Sempre** (+5), **Frequentemente** (+4), **De vez em quando** (+3), **Raramente** (+2),
+                **Nunca** (+1).</p>
+        </div>
+
+        <form id="ie-quiz-form">
+            <div class="question-group" data-pillar="Autoconsciência">
+                <h3>1. Você sabe identificar as emoções que sente?</h3>
+                <label class="option-label"><input type="radio" name="q1" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q1" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q1" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q1" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q1" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Autorregulação">
+                <h3>2. Você sabe se acalmar quando se sente inquieto ou chateado?</h3>
+                <label class="option-label"><input type="radio" name="q2" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q2" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q2" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q2" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q2" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Automotivação">
+                <h3>3. Você define metas a longo prazo?</h3>
+                <label class="option-label"><input type="radio" name="q3" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q3" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q3" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q3" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q3" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Empatia">
+                <h3>4. Você procura entendimento mútuo nas questões?</h3>
+                <label class="option-label"><input type="radio" name="q4" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q4" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q4" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q4" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q4" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Habilidades sociais">
+                <h3>5. Você é um bom ouvinte?</h3>
+                <label class="option-label"><input type="radio" name="q5" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q5" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q5" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q5" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q5" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Automotivação">
+                <h3>6. Você persiste na busca por seus objetivos, apesar dos obstáculos?</h3>
+                <label class="option-label"><input type="radio" name="q6" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q6" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q6" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q6" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q6" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Autorregulação">
+                <h3>7. Você consegue admitir facilmente que cometeu um erro?</h3>
+                <label class="option-label"><input type="radio" name="q7" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q7" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q7" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q7" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q7" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Autoconsciência">
+                <h3>8. Você sabe suas qualidades e defeitos?</h3>
+                <label class="option-label"><input type="radio" name="q8" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q8" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q8" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q8" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q8" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Habilidades sociais">
+                <h3>9. Você promove conversas difíceis para resolver problemas?</h3>
+                <label class="option-label"><input type="radio" name="q9" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q9" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q9" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q9" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q9" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Empatia">
+                <h3>10. Você tenta enxergar as situações pela perspectiva dos outros?</h3>
+                <label class="option-label"><input type="radio" name="q10" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q10" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q10" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q10" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q10" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Automotivação">
+                <h3>11. Você tem ânimo para atingir seus objetivos?</h3>
+                <label class="option-label"><input type="radio" name="q11" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q11" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q11" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q11" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q11" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Autorregulação">
+                <h3>12. Você consegue pensar claramente quando está sob pressão?</h3>
+                <label class="option-label"><input type="radio" name="q12" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q12" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q12" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q12" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q12" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Autoconsciência">
+                <h3>13. Você utiliza as críticas para crescer?</h3>
+                <label class="option-label"><input type="radio" name="q13" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q13" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q13" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q13" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q13" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Empatia">
+                <h3>14. Você acha fácil ler as emoções dos outros?</h3>
+                <label class="option-label"><input type="radio" name="q14" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q14" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q14" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q14" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q14" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Habilidades sociais">
+                <h3>15. Você lida com pessoas e situações difíceis com delicadeza?</h3>
+                <label class="option-label"><input type="radio" name="q15" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q15" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q15" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q15" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q15" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Automotivação">
+                <h3>16. Você se orienta pelos seus valores e objetivos?</h3>
+                <label class="option-label"><input type="radio" name="q16" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q16" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q16" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q16" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q16" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Autorregulação">
+                <h3>17. Você supera facilmente o sentimento de frustração?</h3>
+                <label class="option-label"><input type="radio" name="q17" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q17" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q17" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q17" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q17" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Autoconsciência">
+                <h3>18. Você reconhece como seu comportamento afeta os outros?</h3>
+                <label class="option-label"><input type="radio" name="q18" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q18" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q18" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q18" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q18" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Empatia">
+                <h3>19. Você consegue ouvir sem julgar?</h3>
+                <label class="option-label"><input type="radio" name="q19" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q19" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q19" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q19" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q19" value="1"> Nunca</label>
+            </div>
+
+            <div class="question-group" data-pillar="Habilidades sociais">
+                <h3>20. Você presta atenção aos seus relacionamentos?</h3>
+                <label class="option-label"><input type="radio" name="q20" value="5" required> Sempre</label>
+                <label class="option-label"><input type="radio" name="q20" value="4"> Frequentemente</label>
+                <label class="option-label"><input type="radio" name="q20" value="3"> De vez em quando</label>
+                <label class="option-label"><input type="radio" name="q20" value="2"> Raramente</label>
+                <label class="option-label"><input type="radio" name="q20" value="1"> Nunca</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Descubra Meu Nível de Inteligência Emocional</button>
+        </form>
+
+        <div id="result-section">
+            <h2>Seu Resultado 🌟</h2>
+            <div id="score-display">--</div>
+            <p>Pontos totais (Máx. 100)</p>
+            <div id="feedback-message"></div>
+
+            <hr>
+
+            <h2>Análise por Pilar</h2>
+            <div id="pillar-analysis"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('ie-quiz-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            calculateScore();
+        });
+
+        function calculateScore() {
+            const form = document.getElementById('ie-quiz-form');
+            let totalScore = 0;
+            const questionsPerPillar = {
+                'Autoconsciência': [1, 8, 13, 18],
+                'Autorregulação': [2, 7, 12, 17],
+                'Automotivação': [3, 6, 11, 16],
+                'Empatia': [4, 10, 14, 19],
+                'Habilidades sociais': [5, 9, 15, 20]
+            };
+            const pillarScores = {
+                'Autoconsciência': 0,
+                'Autorregulação': 0,
+                'Automotivação': 0,
+                'Empatia': 0,
+                'Habilidades sociais': 0
+            };
+
+            let allAnswered = true;
+            for (let i = 1; i <= 20; i++) {
+                const selector = `input[name="q${i}"]:checked`;
+                const selected = form.querySelector(selector);
+
+                if (selected) {
+                    const score = parseInt(selected.value);
+                    totalScore += score;
+
+                    // Mapeia a pontuação para o pilar
+                    for (const pillar in questionsPerPillar) {
+                        if (questionsPerPillar[pillar].includes(i)) {
+                            pillarScores[pillar] += score;
+                            break;
+                        }
+                    }
+                } else {
+                    allAnswered = false;
+                    // Opcional: Adicionar feedback visual para perguntas não respondidas
+                    // Ex: document.querySelector(`input[name="q${i}"]`).closest('.question-group').style.border = '2px solid red';
+                }
+            }
+
+            if (!allAnswered) {
+                alert('Por favor, responda a todas as 20 perguntas para ver seu resultado.');
+                return;
+            }
+
+            // Exibir o resultado
+            document.getElementById('score-display').textContent = totalScore;
+            const feedbackDiv = document.getElementById('feedback-message');
+            const resultSection = document.getElementById('result-section');
+            let feedbackHTML = '';
+            let scoreClass = '';
+
+            if (totalScore >= 20 && totalScore <= 39) {
+                feedbackHTML = `<span class="score-range low-score">20-39 pontos: Nível de Inteligência Emocional muito baixo.</span>
+                            <p>Você precisa trabalhar para desenvolver sua inteligência emocional. É provável que se sinta sobrecarregado por suas emoções e lute para gerenciá-las. Suas respostas às pressões da vida podem estar baseadas no medo e na insegurança. **Trabalhe sua autoconsciência**, pois é o primeiro fundamento para o desenvolvimento da IE.</p>`;
+                scoreClass = 'low-score';
+            } else if (totalScore >= 40 && totalScore <= 59) {
+                feedbackHTML = `<span class="score-range moderate-score">40-59 pontos: Nível de Inteligência Emocional um pouco baixo.</span>
+                            <p>Você tem mais dificuldade em situações que exigem habilidades de interação social e pode se sentir frequentemente frustrado. Comece a trabalhar o **autoconhecimento** para entender quais habilidades (empatia, receber críticas, social skills) são mais difíceis para você e pratique-as ativamente.</p>`;
+                scoreClass = 'moderate-score';
+            } else if (totalScore >= 60 && totalScore <= 79) {
+                feedbackHTML = `<span class="score-range good-score">60-79 pontos: Bom nível de Inteligência Emocional.</span>
+                            <p>É provável que você seja sensível às emoções dos que estão ao seu redor e tenha consciência do efeito do seu comportamento nos outros. Para ir além, não tenha medo de se **comunicar honestamente e mostrar seus sentimentos**, desde que com habilidade, para não colocar sempre as necessidades dos outros à frente das suas.</p>`;
+                scoreClass = 'good-score';
+            } else if (totalScore >= 80 && totalScore <= 100) {
+                feedbackHTML = `<span class="score-range high-score">80-100 pontos: Nível de Inteligência Emocional Extremamente Alto ou Baixíssimo.</span>
+                            <p>Estes resultados podem refletir um **elevado grau de autoconhecimento** (ótimo!) ou, paradoxalmente, uma grande **falta de autoconhecimento** (superestimação). Continue buscando oportunidades de aprendizado e seja honesto na sua avaliação: se realmente chegou ao topo, não pare. Se a pontuação é reflexo de autoengano, a **autoconsciência** é o caminho.</p>`;
+                scoreClass = 'high-score';
+            }
+
+            feedbackDiv.innerHTML = feedbackHTML;
+
+            // Análise por Pilar
+            const pillarAnalysisDiv = document.getElementById('pillar-analysis');
+            pillarAnalysisDiv.innerHTML = ''; // Limpa resultados anteriores
+
+            // Determina o pilar mais fraco e mais forte
+            let weakestPillar = { name: '', score: 21 };
+            let strongestPillar = { name: '', score: 0 };
+
+            for (const pillar in pillarScores) {
+                const score = pillarScores[pillar];
+                // Todos os pilares têm 4 perguntas, máximo de 20 pontos por pilar.
+                const maxScore = 20;
+                const percentage = ((score / maxScore) * 100).toFixed(0);
+
+                if (score < weakestPillar.score) {
+                    weakestPillar = { name: pillar, score: score, percentage: percentage };
+                }
+                if (score > strongestPillar.score) {
+                    strongestPillar = { name: pillar, score: score, percentage: percentage };
+                }
+
+                const pillarDiv = document.createElement('div');
+                pillarDiv.className = 'pillar-box';
+                pillarDiv.innerHTML = `
+                <h4>${pillar}: ${score}/${maxScore} pontos (${percentage}%)</h4>
+                <p>O pilar mais fraco é um ótimo ponto de partida para o seu desenvolvimento.</p>
+            `;
+                pillarAnalysisDiv.appendChild(pillarDiv);
+            }
+
+            // Destaca o pilar mais fraco no final da análise
+            const weaknessHighlight = document.createElement('div');
+            weaknessHighlight.className = 'instruction-box';
+            weaknessHighlight.style.borderLeft = `5px solid ${varToString(window.getComputedStyle(document.documentElement).getPropertyValue('--danger-color'))}`;
+            weaknessHighlight.innerHTML = `
+            <h3>Foco para Desenvolvimento:</h3>
+            <p>Seu pilar mais fraco é **${weakestPillar.name}** com **${weakestPillar.score}/20 pontos (${weakestPillar.percentage}%)**.</p>
+            <p>Para aprimorar sua inteligência emocional, concentre-se em atividades e práticas que fortaleçam esta área.</p>
+        `;
+            pillarAnalysisDiv.appendChild(weaknessHighlight);
+
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Função auxiliar para obter valores de variáveis CSS
+        function varToString(cssVar) {
+            return cssVar.trim();
+        }
+    </script>
+
+</body>
+
+</html>
